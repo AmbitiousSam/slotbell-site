@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlotBell · WhatsApp bookings</title>
+<meta name="description" content="Online booking, deposits and automatic WhatsApp reminders for service businesses in the UAE.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, owner-to-owner; no hype
+   IDEA: the business's WhatsApp thread doing the admin by itself
+   PICTURE: a phone with a real booking conversation beside a booking link card
+   COLOUR and TYPE: white ground, plum ink band, tangerine accent, WhatsApp greens inside the phone; Plus Jakarta Sans
+   LAYOUT: nav, hero with phone, who it's for, how it works, features, pricing ask, contact, footer; #privacy view */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#161513);--card:light-dark(#fdfbf7,#1c1a18);--soft:light-dark(#efe9df,#262421);--line:light-dark(#1f1b1617,#efe9de17);--ink:light-dark(#1f1b16,#efe9de);--mute:light-dark(#5e554a,#aaa398);--brand:#cfb08a;--onbrand:#2b221b;--brandink:light-dark(#7a5232,#d6b48c);--deep:light-dark(#ebdfcf,#2b221b);--ondeep:light-dark(#1f1b16,#f3ece2);--ondeep2:light-dark(#5e554a,#d9cdbd);--ok:light-dark(#2f6b3a,#7fc08a);--bad:light-dark(#a3321f,#e58a74);--wa:#075e54;--wabg:light-dark(#efe7dd,#0b141a);--wame:light-dark(#d9fdd3,#005c4b);--wathem:light-dark(#fff,#202c33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:8px;align-items:center;font-weight:600;font-size:20px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-weight:600;font-size:15px}.nl a{text-decoration:none;padding:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:10px;transition:background-color .15s ease-out;background:var(--brand);color:var(--onbrand)!important;font-weight:600;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:hover{background:#bf9c73}.btn.ghost:hover{background:var(--soft)}.nl .btn{min-height:40px;padding:8px 16px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 16px;text-wrap:balance;font-weight:600}
+h3{font-size:18px;margin:0 0 8px;font-weight:600}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0 0 26px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:14px;color:var(--mute)}
+.stage{position:relative;display:flex;justify-content:center}
+.stage{background:var(--soft);border-radius:24px;padding:32px 16px}
+.phone{position:relative;width:min(300px,82vw);border-radius:36px;padding:9px;background:#2b221b;box-shadow:0 30px 60px -20px #2b221b66}
+.scr{border-radius:28px;overflow:hidden;background:var(--wabg)}
+.wah{background:var(--wa);color:#fff;padding:12px;font-size:14px;font-weight:600}
+.wah span{display:block;font-weight:400;font-size:11px;opacity:.8}
+.th{padding:10px;display:flex;flex-direction:column;gap:7px;font-size:13px;min-height:390px}
+.m{max-width:88%;padding:7px 9px;border-radius:9px;background:var(--wathem);white-space:pre-line}
+.m.me{align-self:flex-end;background:var(--wame)}
+.m a{color:#0a7cff;text-decoration:none;font-weight:600}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(max-width:820px){.who{grid-template-columns:1fr 1fr}}
+.who div{border-top:1px solid var(--line);padding:16px 0 0}
+.who p{margin:0;font-size:15px;color:var(--mute)}
+.dark{background:var(--deep);color:var(--ondeep)}.dark .small,.dark p{color:var(--ondeep2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:26px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:1px solid var(--line);padding-top:16px}
+.steps b{display:block;font-size:14px;font-weight:500;color:var(--ondeep2);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin-top:24px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat p{margin:0;color:var(--mute)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--soft);border-radius:20px;padding:clamp(24px,4vw,44px)}
+@media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}}
+.price ul{margin:0;padding-left:20px}.price li{margin:6px 0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:600;cursor:pointer;min-height:30px}.faq p{color:var(--mute);margin:8px 0 0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.todo{background:#fff3c4;color:#5c4400;padding:0 4px;border-radius:4px}
+.m{font-variant-numeric:tabular-nums}
+.doc{max-width:760px;margin:0 auto}.doc h1{font-size:clamp(30px,4vw,40px)}.doc h2{font-size:21px;margin-top:30px}.doc p,.doc li{color:var(--ink)}
+.hide{display:none!important}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+html{scroll-padding-top:20px}
+</style></head>
+<body>
+<nav><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#cfb08a"/><path d="M16 7c-4 0-6.5 3-6.5 7v4.5L7.5 22h17l-2-3.5V14c0-4-2.5-7-6.5-7z" fill="#2b221b"/><circle cx="16" cy="24.5" r="2.3" fill="#2b221b"/></svg><span class="bn">SlotBell</span></a>
+<div class="nl"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a class="btn demo" href="/demo/">Try the demo</a></div></nav>
+
+<div id="home">
+<section class="band" id="top"><div class="in hero">
+  <div>
+    <h1>Bookings, deposits and reminders, all on WhatsApp</h1>
+    <p class="lead">Customers book from a link in your WhatsApp or Instagram bio, pay a small deposit and get automatic reminders. You stop replying to every "is 4 pm free?" message, and far fewer people skip.</p>
+    <div class="ctas"><a class="btn demo" href="/demo/">Try the live demo</a><a class="btn ghost" href="#contact">Talk to us</a></div>
+    <p class="small">Set up for you in about a week. Works with your existing WhatsApp number. No app for your customers.</p>
+  </div>
+  <div class="stage"><div class="phone"><div class="scr"><div class="wah">Your business<span>Business account</span></div><div class="th">
+    <div class="m me">Hi, can I book a groom for Saturday?</div>
+    <div class="m">Hi, pick any free slot here. It takes a minute:
+<a>book.slotbell.app/your-business</a></div>
+    <div class="m">Booked
+Full groom for Biscuit
+Sat 1:30 pm
+Deposit AED 50 received</div>
+    <div class="m">Reminder: Biscuit's groom is tomorrow at 1:30 pm. Reply 1 to confirm or 2 to reschedule.</div>
+    <div class="m me">1</div>
+    <div class="m">Confirmed, see you tomorrow</div>
+  </div></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>For businesses that take bookings on WhatsApp</h2>
+  <div class="who">
+    <div><h3>Pet grooming</h3><p>Salons and mobile groomers</p></div>
+    <div><h3>Car detailing</h3><p>Washes and details at the customer's building</p></div>
+    <div><h3>Cleaning and AC</h3><p>Home cleans, AC service and maintenance slots</p></div>
+    <div><h3>Tutoring</h3><p>Trial classes and regular sessions</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="how"><div class="in">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><b>Step 1</b><h3>Customer taps your link</h3><p>From your WhatsApp, Instagram or Google profile. They see your services, prices and only the free slots.</p></div>
+    <div><b>Step 2</b><h3>They pay a deposit</h3><p>A small deposit by card or Apple Pay holds the slot. The rest is paid at the visit, as you do today.</p></div>
+    <div><b>Step 3</b><h3>WhatsApp does the follow-up</h3><p>Instant confirmation, a reminder the day before and two hours before. Customers reply 1 to confirm or 2 to reschedule.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What you get</h2>
+  <div class="feat">
+    <div><h3>One simple dashboard</h3><p>Today's bookings, who confirmed and the deposits collected, on your phone or laptop.</p></div>
+    <div><h3>Your services and timings</h3><p>Set prices, durations, staff and opening hours. Block days off in one tap.</p></div>
+    <div><h3>Deposits that cut no-shows</h3><p>Choose the deposit per service. A no-show keeps it; a reschedule moves it.</p></div>
+    <div><h3>Your own WhatsApp number</h3><p>Messages come from your business, not from us.</p></div>
+    <div><h3>Works on any phone</h3><p>No app to install, for you or your customers. Just a link and WhatsApp.</p></div>
+    <div><h3>We set it up</h3><p>We load your services, connect payments and test everything with you before you go live.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing" style="padding-top:0"><div class="in price">
+  <div><h2>A setup fee, then one monthly fee</h2><p class="lead" style="margin:0">A one-time setup fee and a flat monthly fee that covers hosting, WhatsApp messages and support. We're onboarding our first businesses in Dubai and Sharjah at an introductory price.</p></div>
+  <ul><li>Booking page with your branding</li><li>Deposits by card and Apple Pay</li><li>Automatic WhatsApp confirmations and reminders</li><li>Owner dashboard</li><li>Support on WhatsApp</li></ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in faq">
+  <h2>Questions owners ask</h2>
+  <details><summary>Do my customers need to download an app?</summary><p>No. They tap a link and book in their browser in under a minute.</p></details>
+  <details><summary>How long does setup take?</summary><p>About a week. We set up your services, prices and timings, and you keep using your own WhatsApp number.</p></details>
+  <details><summary>What if a customer needs to reschedule?</summary><p>They reply 2 to the reminder or use the link in their confirmation. The deposit moves with the booking.</p></details>
+  <details><summary>Can I still take bookings by phone?</summary><p>Yes. Add them to the dashboard yourself and the customer still gets WhatsApp reminders.</p></details>
+</div></section>
+
+<section class="band dark" id="contact"><div class="in">
+  <h2>See if it fits your business</h2>
+  <p class="lead" style="color:var(--ondeep2)">Book a 15-minute call and we'll show you the system set up with your own services.</p>
+  <p>Email: <a class="f-email"></a><span data-opt="wa"><br>WhatsApp: <span class="f-wa"></span></span></p>
+  <a class="btn demo" href="/demo/">Try the live demo first</a>
+</div></section>
+</div>
+
+<main id="privacy" class="band hide"><div class="doc">
+  <p><a href="#top">← Back to home</a></p>
+  <h1>Privacy policy</h1>
+  <p class="small">Last updated 4 December 2026</p>
+  <p>This policy explains what personal data <span class="bn">SlotBell</span> ("we", "us") collects, why, and what choices you have. We are based in India and follow India's Digital Personal Data Protection Act, 2023, and, for our customers in the UAE, the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021).</p>
+  <h2>Who we are</h2>
+  <p><span class="bn">SlotBell</span><span data-opt="addr">, <span class="f-addr"></span></span>. Contact: <a class="f-email"></a>.</p>
+  <h2>Data we collect</h2>
+  <ul>
+    <li><b>Business contacts.</b> When we contact a business about our service, we use business contact details that the business has published, such as its name, website, business email and phone number. When you become a customer, we keep your account and billing details.</li>
+    <li><b>Booking data.</b> When someone books with a business that uses <span class="bn">SlotBell</span>, we process their name, phone number, booking details and notes (for example, a pet's name) on behalf of that business. The business decides how this data is used; we act as its processor.</li>
+    <li><b>Payments.</b> Deposits are handled by our payment provider. We never see or store full card numbers.</li>
+    <li><b>Website usage.</b> Basic technical logs such as IP address and browser type, used for security and to keep the service working.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <ul><li>To run bookings, send booking confirmations and reminders over WhatsApp, and show bookings to the business.</li><li>To reply to enquiries and send a small number of emails about our service to businesses. Every email lets you opt out, and we stop when you ask.</li><li>To bill customers, prevent fraud and meet legal duties.</li></ul>
+  <p>We do not sell personal data, and we do not use it for advertising.</p>
+  <h2>Who we share it with</h2>
+  <p>Only service providers that help us run the service, under contract: cloud hosting and database providers, Meta (WhatsApp Business messaging), and our payment provider. Some of these may store data outside the UAE, with safeguards required by law.</p>
+  <h2>How long we keep it</h2>
+  <p>Booking data is kept while the business uses our service, and deleted within 90 days after it leaves, unless the law requires longer. Outreach contact details are deleted when you opt out or after 12 months without a reply.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your data, or object to how we use it. If you booked with a business, you can also ask that business directly. Email <a class="f-email"></a> and we'll reply within 30 days.</p>
+  <h2>Changes</h2>
+  <p>If we change this policy, we'll update the date at the top of this page.</p>
+</div></main>
+
+<footer class="band" style="padding-block:24px"><div class="in"><span>© 2026 <span class="bn">SlotBell</span><span data-opt="addr"> · <span class="f-addr"></span></span></span><span><a href="#privacy">Privacy policy</a> · <a class="f-email"></a></span></div></footer>
+
+<script>
+{
+// Edit these values, then republish. An empty WhatsApp number or address is hidden.
+const CFG={name:'SlotBell',email:'sk800489@gmail.com',whatsapp:'',address:'Hyderabad, Telangana, India'};
+const set=(sel,v,label)=>document.querySelectorAll(sel).forEach(e=>{e.textContent=v||label;e.classList.toggle('todo',!v)});
+set('.bn',CFG.name,'Business name');
+set('.f-email',CFG.email,'email to be added');
+set('.f-wa',CFG.whatsapp,'');
+set('.f-addr',CFG.address,'');
+document.querySelectorAll('a.f-email').forEach(a=>{if(CFG.email)a.href='mailto:'+CFG.email});
+document.querySelectorAll('[data-opt]').forEach(e=>{e.hidden=!CFG[e.dataset.opt==='wa'?'whatsapp':'address']});
+const route=()=>{const p=location.hash==='#privacy';document.getElementById('home').classList.toggle('hide',p);document.getElementById('privacy').classList.toggle('hide',!p);if(p)scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>
