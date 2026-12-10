@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henna Art by Fariha · booking demo by SlotBell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped product, friendly and exact, no hype
+   IDEA: the business's own booking link beside the customer's WhatsApp, then the owner's desk
+   PICTURE: a live phone with the WhatsApp thread that fills as you book
+   COLOUR and TYPE: white ground, tangerine brand, plum ink, WhatsApp's own greens inside the phone; Plus Jakarta Sans
+   LAYOUT: top bar with two views; booking column + phone; dashboard with figures row, schedule and table */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#161513);--card:light-dark(#fdfbf7,#1c1a18);--soft:light-dark(#efe9df,#262421);--line:light-dark(#1f1b1617,#efe9de17);--ink:light-dark(#1f1b16,#efe9de);--mute:light-dark(#5e554a,#aaa398);--brand:#cfb08a;--onbrand:#2b221b;--brandink:light-dark(#7a5232,#d6b48c);--deep:light-dark(#ebdfcf,#2b221b);--ondeep:light-dark(#1f1b16,#f3ece2);--ondeep2:light-dark(#5e554a,#d9cdbd);--ok:light-dark(#2f6b3a,#7fc08a);--bad:light-dark(#a3321f,#e58a74);--wa:#075e54;--wabg:light-dark(#efe7dd,#0b141a);--wame:light-dark(#d9fdd3,#005c4b);--wathem:light-dark(#ffffff,#202c33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px}
+.logo svg{width:28px;height:28px}
+.note{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.tabs a{padding:9px 14px;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:600}
+h2{font-size:20px;margin:0 0 12px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px);background:var(--card)}
+.biz{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.biz .av{width:56px;height:56px;border-radius:16px;background:var(--brand);display:grid;place-items:center;flex:none}
+.biz b{font-size:18px;display:block;font-weight:600}.biz span{font-size:14px;color:var(--mute)}
+.steps{display:flex;gap:4px;margin-bottom:20px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--brand)}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 16px;transition:border-color .15s ease-out;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;margin-bottom:10px;min-height:56px}
+.opt:hover{border-color:var(--brand)}.opt.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+.opt small{display:block;color:var(--mute);font-size:13px}.opt .p{font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.chip{flex:none;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;text-align:center;min-width:64px;min-height:44px}
+.chip.on{border-color:var(--brand);background:var(--brand);color:var(--onbrand)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;min-height:48px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.go{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;transition:background-color .15s ease-out;background:var(--brand);color:var(--onbrand);font-weight:600;font-size:17px;cursor:pointer;min-height:52px}
+.go:not(:disabled):hover{background:#bf9c73}.go:disabled{opacity:.45;cursor:not-allowed}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 0;font-weight:600;min-height:44px}
+.sum{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sum div span:last-child{font-weight:600;text-align:right}
+.pay{display:grid;gap:10px;margin-top:14px}
+.apple{background:#000;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:600;cursor:pointer;min-height:50px}
+:root[data-theme=dark] .apple{background:#fff;color:#000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .apple{background:#fff;color:#000}}
+.or{text-align:center;color:var(--mute);font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done{text-align:center;padding:10px 0}.done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+/* phone */
+.phone{border-radius:38px;padding:10px;background:#2b221b;box-shadow:0 30px 60px -20px #2b221b55,inset 0 0 0 2px #4a3b2f;position:sticky;top:84px}
+.scr{border-radius:30px;overflow:hidden;background:var(--wabg);height:600px;display:flex;flex-direction:column}
+.wah{background:var(--wa);color:#fff;padding:14px 14px 12px;display:flex;gap:10px;align-items:center}
+.wah .av{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.wah b{display:block;font-size:15px}.wah span{font-size:12px;opacity:.8}
+.thread{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.day{align-self:center;background:var(--wathem);color:var(--mute);font-size:12px;padding:3px 10px;border-radius:8px}
+.msg{max-width:86%;min-width:78px;padding:8px 10px 18px;border-radius:10px;background:var(--wathem);position:relative;white-space:pre-line;box-shadow:0 1px 1px #0001;animation:pop .35s ease both}
+.msg.me{align-self:flex-end;background:var(--wame)}
+.msg time{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--mute)}
+.msg .lbl{display:block;font-size:11px;font-weight:600;color:var(--brandink);margin-bottom:2px}
+.empty{margin:auto;text-align:center;color:var(--mute);font-size:14px;padding:20px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+/* dashboard */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:28px}
+.figs div{padding:16px 16px 16px 0}.figs b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.figs{grid-template-columns:1fr 1fr}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 8px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;font-weight:600}
+tr.new{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.st.paid{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brandink)}
+.st.conf{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st.done{background:var(--soft);color:var(--mute)}
+.st.ns{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.act{display:flex;gap:6px;flex-wrap:wrap}.act button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
+.bars div{display:grid;grid-template-columns:44px minmax(0,1fr) 60px;gap:12px;font-variant-numeric:tabular-nums;align-items:center;font-size:14px;padding:5px 0}
+.bars i{display:block;height:12px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent)}.bars div:first-child i{background:var(--brand)}
+.bars span:last-child{text-align:right;white-space:nowrap}
+.side>section{margin-bottom:28px}
+.feed div{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}.feed time{color:var(--mute);font-size:12px;display:block}
+.hide{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+
+<body>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#cfb08a"/><path d="M16 7c-4 0-6.5 3-6.5 7v4.5L7.5 22h17l-2-3.5V14c0-4-2.5-7-6.5-7z" fill="#2b221b"/><circle cx="16" cy="24.5" r="2.3" fill="#2b221b"/></svg>SlotBell <span class="note">&nbsp;Demo built for Henna Art by Fariha</span></div>
+  <nav class="tabs"><a href="#book" id="tb">Customer booking</a><a href="#dashboard" id="td">Your dashboard</a></nav>
+</header>
+<main id="vbook" class="band">
+  <h1>The retainer paid, and the date is in your calendar</h1>
+  <p class="sub">Your site says a date is secured after a WhatsApp conversation and a small retainer. This page keeps the conversation and the quote on WhatsApp, and takes care of the retainer: the bride picks her service and date, pays by card or Apple Pay, and the date is held, with reminders before the day. Try it below. Payments and messages are simulated.</p>
+  <div class="split">
+    <div class="card" id="flow"></div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="wah"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2b221b"><circle cx="12" cy="6" r="3.2"/><circle cx="18" cy="12" r="3.2"/><circle cx="12" cy="18" r="3.2"/><circle cx="6" cy="12" r="3.2"/><circle cx="12" cy="12" r="2.6" fill="#cfb08a"/></svg></div><div><b>Henna Art by Fariha</b><span>Business account</span></div></div>
+        <div class="thread" id="thread"><div class="empty">The customer's WhatsApp.<br>Messages appear here once the deposit is paid.</div></div>
+      </div></div>
+      <p class="cap">What the customer sees on WhatsApp</p>
+    </div>
+  </div>
+</main>
+<main id="vdash" class="band hide">
+  <h1 id="dtitle"></h1>
+  <p class="sub">Your view. Every booking arrives here with its deposit already paid, so a date on this list is a date that's held. Mark a booking done or a no-show, and the deposit is kept automatically.</p>
+  <div class="figs" id="figs"></div>
+  <div class="dgrid">
+    <section>
+      <h2>Upcoming bookings</h2>
+      <table class="stack"><thead><tr><th>When</th><th>Client</th><th>Service</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+    <div class="side">
+      <section><h2>Bookings by day</h2><div class="bars" id="bars"></div></section>
+      <section><h2>WhatsApp activity</h2><div class="feed" id="feed"></div></section>
+    </div>
+  </div>
+  <p class="note">Client names and numbers are sample data. Services are taken from your website. Prices stay on enquiry; the retainer amounts here are examples you would set yourself.</p>
+</main>
+<script>
+{
+const C={"slug": "henna-by-fariha", "name": "Henna Art by Fariha", "tagline": "Bridal and event mehndi · home service across the UAE", "icon": "flower", "h1": "The retainer paid, and the date is in your calendar", "sub": "Your site says a date is secured after a WhatsApp conversation and a small retainer. This page keeps the conversation and the quote on WhatsApp, and takes care of the retainer: the bride picks her service and date, pays by card or Apple Pay, and the date is held, with reminders before the day. Try it below. Payments and messages are simulated.", "foot": "Client names and numbers are sample data. Services are taken from your website. Prices stay on enquiry; the retainer amounts here are examples you would set yourself.", "pick": "Choose a service", "when": "Pick the date and start time", "services": [{"id": "r", "n": "Royal Bridal", "d": "Fully bespoke bridal artwork · trial and touch-ups · priority UAE travel", "p": null, "dep": 500}, {"id": "g", "n": "Gold Bridal", "d": "Bespoke bridal design · full aftercare ritual", "p": null, "dep": 400}, {"id": "s", "n": "Silver Bridal", "d": "Customised design · premium natural henna", "p": null, "dep": 300}, {"id": "e", "n": "Engagement or Eid mehndi", "d": "Intimate designs for the occasion", "p": null, "dep": 150}, {"id": "p", "n": "Private party / event", "d": "In-home mehndi lounge for your guests", "p": null, "dep": 250}], "times": ["11:00", "14:00", "17:00", "20:00"], "ndays": 14, "offset": 21, "quoted": "On enquiry", "balq": "As agreed", "ballabel": "Balance", "f1": ["Occasion", "Mehndi night"], "f2": ["Venue or area", "Villa, Arabian Ranches"], "cust": ["Mona Al Suwaidi"], "seedx": ["Mehndi night", "Wedding eve", "Engagement", "Baby shower"], "nseed": 7, "policy": "Demo only. No card is charged. The retainer comes off the final price.", "remwhen": "1 week before, 1 day before, and on the day", "remday": "1 day before", "msg": ["Hi {n}, your date with Fariha is secured\n{svc}\n{d} at {t}\n{a}, {b}\nRetainer {dep} received.", "Reminder: Fariha is with you tomorrow at {t} for your {a}.\nPlease avoid lotion on hands and feet before the session.\nReply 1 to confirm.", "Thank you {n}, all confirmed for tomorrow.", "Fariha is on the way to {b} for your {a} at {t}."], "noun": "dates booked", "seed": [[0, "11:00", "Aisha R.", "Mehndi night", "r", "conf"], [0, "20:00", "Omar K.", "Wedding eve", "g", "paid"], [1, "14:00", "Priya N.", "Engagement", "s", "conf"], [2, "11:00", "Daniel M.", "Baby shower", "e", "paid"], [2, "17:00", "Fatima A.", "Mehndi night", "p", "paid"], [3, "20:00", "James T.", "Wedding eve", "r", "paid"], [4, "14:00", "Sara H.", "Engagement", "g", "paid"]], "icon30": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"#2b221b\"><circle cx=\"12\" cy=\"6\" r=\"3.2\"/><circle cx=\"18\" cy=\"12\" r=\"3.2\"/><circle cx=\"12\" cy=\"18\" r=\"3.2\"/><circle cx=\"6\" cy=\"12\" r=\"3.2\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\" fill=\"#cfb08a\"/><\/svg>", "feed": [["Reminder sent to Aisha R.", "Yesterday 9:00 am"], ["Aisha R. replied 1: confirmed", "Yesterday 9:12 am"], ["New booking: Daniel M., deposit AED 150 paid", "Today 7:41 am"]]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SV=C.services,TIMES=C.times;
+const today=new Date();today.setHours(0,0,0,0);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const DAYS=[...Array(C.ndays)].map((_,i)=>addD(today,i+C.offset));
+const fmtD=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtT=t=>{let[h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')};
+const price=x=>x.p?'AED '+x.p.toLocaleString('en-GB'):C.quoted;
+const bal=x=>x.p?'AED '+(x.p-x.dep).toLocaleString('en-GB'):C.balq;
+let B=C.seed.map(([d,t,c,x,s,st],i)=>({id:i,day:d,t,c,x,s,st}));
+const feed=C.feed.slice();
+let st={step:0,s:null,day:0,t:null,name:C.cust[0],wa:'+971 50 123 4567',a:C.f1[1],b:C.f2[1]};
+const taken=(d,t)=>B.some(b=>b.day===d&&b.t===t);
+const svc=()=>SV.find(x=>x.id===st.s);
+const bar=n=>'<div class="steps">'+[0,1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
+const head='<div class="biz"><div class="av">'+C.icon30+'</div><div><b>'+esc(C.name)+'</b><span>'+esc(C.tagline)+'</span></div></div>';
+const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>esc(v[k]??m));
+function vars(){const s=svc();return{n:st.name.split(' ')[0],svc:s.n,d:fmtD(DAYS[st.day]),t:fmtT(st.t),a:st.a,b:st.b,dep:'AED '+s.dep.toLocaleString('en-GB'),bal:bal(s),biz:C.name}}
+function draw(){
+  const f=$('#flow'),s=svc();let h=head+bar(st.step);
+  if(st.step===0){h+='<h2>'+esc(C.pick)+'</h2>'+SV.map(x=>'<button class="opt'+(st.s===x.id?' on':'')+'" data-s="'+x.id+'"><span><b>'+esc(x.n)+'</b><small>'+esc(x.d)+'</small></span><span class="p">'+esc(price(x))+'</span></button>').join('')+'<button class="go" id="next" '+(st.s?'':'disabled')+'>Pick a date</button>'}
+  else if(st.step===1){h+='<button class="back" data-b>← '+esc(s.n)+'</button><h2>'+esc(C.when)+'</h2><div class="chips">'+DAYS.map((d,i)=>'<button class="chip'+(st.day===i?' on':'')+'" data-d="'+i+'">'+fmtD(d).replace(' ','<br>')+'</button>').join('')+'</div><div class="slots">'+TIMES.map(t=>'<button class="chip'+(st.t===t?' on':'')+'" data-t="'+t+'" '+(taken(st.day,t)?'disabled aria-label="Taken"':'')+'>'+fmtT(t)+'</button>').join('')+'</div><p class="note">Crossed-out times are already held by a paid deposit.</p><button class="go" id="next" '+(st.t?'':'disabled')+'>Continue</button>'}
+  else if(st.step===2){h+='<button class="back" data-b>← Change date</button><h2>Your details</h2><label for="fn">Your name</label><input id="fn" value="'+esc(st.name)+'"><label for="fw">WhatsApp number</label><input id="fw" inputmode="tel" value="'+esc(st.wa)+'"><div class="row2"><div><label for="fa">'+esc(C.f1[0])+'</label><input id="fa" value="'+esc(st.a)+'"></div><div><label for="fb">'+esc(C.f2[0])+'</label><input id="fb" value="'+esc(st.b)+'"></div></div><button class="go" id="next">Continue to deposit</button>'}
+  else if(st.step===3){h+='<button class="back" data-b>← Edit details</button><h2>Pay the deposit to hold your date</h2><div class="sum"><div><span>Service</span><span>'+esc(s.n)+'</span></div><div><span>When</span><span>'+fmtD(DAYS[st.day])+', '+fmtT(st.t)+'</span></div><div><span>'+esc(C.f1[0])+'</span><span>'+esc(st.a)+'</span></div><div><span>Total</span><span>'+esc(price(s))+'</span></div><div><span>Deposit now</span><span>AED '+s.dep.toLocaleString('en-GB')+'</span></div><div><span>'+esc(C.ballabel)+'</span><span>'+esc(bal(s))+'</span></div></div><div class="pay"><button class="apple" id="pay">Pay AED '+s.dep.toLocaleString('en-GB')+' with Apple Pay</button><div class="or">or card</div><input aria-label="Card number" value="4242 4242 4242 4242"><div class="row2"><input aria-label="Expiry" value="12/29"><input aria-label="CVC" value="123"></div><button class="go" id="pay2" style="margin-top:4px">Pay AED '+s.dep.toLocaleString('en-GB')+' by card</button></div><p class="note">'+esc(C.policy)+'</p>'}
+  else{h+='<div class="done"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><h2>Your date is held</h2><p class="sub" style="margin:0 auto 14px">'+esc(s.n)+', '+fmtD(DAYS[st.day])+' at '+fmtT(st.t)+'. Confirmation sent on WhatsApp.</p></div><div class="sum"><div><span>Deposit paid</span><span>AED '+s.dep.toLocaleString('en-GB')+'</span></div><div><span>Reminders</span><span>'+esc(C.remwhen)+'</span></div></div><button class="go" id="dash">See it on your dashboard</button><button class="go" id="again" style="background:var(--soft);color:var(--ink)">Book another</button>'}
+  f.innerHTML=h;
+}
+function chat(){
+  const v=vars();
+  const ms=[['day','Today'],['them','Confirmation',fill(C.msg[0],v),'now'],['day',C.remday],['them','Reminder',fill(C.msg[1],v),'9:00 am'],['me','','1','9:04 am'],['them','',fill(C.msg[2],v),'9:04 am'],['day',v.d],['them','On the day',fill(C.msg[3],v),'8:00 am']];
+  const th=$('#thread');th.innerHTML='';
+  ms.forEach((m,i)=>setTimeout(()=>{const e=document.createElement('div');if(m[0]==='day'){e.className='day';e.textContent=m[1]}else{e.className='msg'+(m[0]==='me'?' me':'');e.innerHTML=(m[1]?'<span class="lbl">'+m[1]+'</span>':'')+m[2]+'<time>'+m[3]+'</time>'}th.appendChild(e);th.scrollTop=th.scrollHeight},i*650));
+}
+$('#flow').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){st.s=b.dataset.s;draw();return}
+  if(b.dataset.d){st.day=+b.dataset.d;if(taken(st.day,st.t))st.t=null;draw();return}
+  if(b.dataset.t){st.t=b.dataset.t;draw();return}
+  if('b' in b.dataset){st.step--;draw();return}
+  if(b.id==='next'){if(st.step===2){st.name=$('#fn').value.trim()||'Client';st.wa=$('#fw').value;st.a=$('#fa').value.trim()||'-';st.b=$('#fb').value.trim()||'-'}st.step++;draw();return}
+  if(b.id==='pay'||b.id==='pay2'){b.disabled=true;b.textContent='Processing…';setTimeout(()=>{B.push({id:Date.now(),day:st.day,t:st.t,c:st.name,x:st.a,s:st.s,st:'paid',isNew:true});feed.push(['New booking: '+st.name+', deposit AED '+svc().dep+' paid','Just now'],['Confirmation sent to '+st.name+' on WhatsApp','Just now']);st.step=4;draw();chat();dash()},900);return}
+  if(b.id==='dash'){location.hash='dashboard';return}
+  if(b.id==='again'){st={...st,step:0,s:null,t:null};draw()}
+});
+function dash(){
+  const up=B.filter(b=>b.st!=='done'&&b.st!=='ns').sort((a,b)=>a.day-b.day||TIMES.indexOf(a.t)-TIMES.indexOf(b.t));
+  const dep=B.filter(b=>b.st!=='done').reduce((a,b)=>a+SV.find(x=>x.id===b.s).dep,0);
+  const wk=B.filter(b=>b.day<7);
+  $('#dtitle').textContent='Coming up at '+C.name+': '+wk.length+' '+C.noun;
+  $('#figs').innerHTML=[[B.length,'dates held'],['AED '+dep.toLocaleString('en-GB'),'deposits collected'],[B.filter(b=>b.st==='conf').length+' of '+B.length,'confirmed on WhatsApp'],[B.filter(b=>b.st==='ns').length,'no-shows']].map(([v,l])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('');
+  $('#rows').innerHTML=up.map(b=>{const s=SV.find(x=>x.id===b.s);const lab={paid:['paid','Deposit paid'],conf:['conf','Confirmed']}[b.st];return '<tr class="'+(b.isNew?'new':'')+'"><td class="t">'+fmtD(DAYS[b.day])+'<br>'+fmtT(b.t)+'</td><td>'+esc(b.c)+'<br><span class="note">'+esc(b.x)+(b.isNew?' · new':'')+'</span></td><td>'+esc(s.n)+'<br><span class="note">'+esc(price(s))+'</span></td><td><span class="st '+lab[0]+'">'+lab[1]+'</span></td><td><div class="act"><button data-x="'+b.id+'" data-a="done">Done</button><button data-x="'+b.id+'" data-a="ns">No-show</button></div></td></tr>'}).join('')||'<tr><td colspan="5">No upcoming bookings.</td></tr>';
+  const D7=DAYS.slice(0,7),cnt=D7.map((_,i)=>B.filter(b=>b.day===i).length),mx=Math.max(...cnt,1);
+  $('#bars').innerHTML=D7.map((d,i)=>'<div><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><i style="width:'+(cnt[i]/mx*100)+'%"></i><span>'+cnt[i]+' / '+TIMES.length+'</span></div>').join('');
+  $('#feed').innerHTML=feed.slice().reverse().slice(0,6).map(([t,w])=>'<div>'+esc(t)+'<time>'+esc(w)+'</time></div>').join('');
+}
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const x=B.find(y=>String(y.id)===b.dataset.x);x.st=b.dataset.a;feed.push([b.dataset.a==='ns'?x.c+' no-show: deposit AED '+SV.find(s=>s.id===x.s).dep+' kept':x.c+' marked done. Review request sent on WhatsApp','Just now']);dash()});
+function route(){const d=location.hash==='#dashboard';$('#vbook').classList.toggle('hide',d);$('#vdash').classList.toggle('hide',!d);$('#tb').classList.toggle('on',!d);$('#td').classList.toggle('on',d);scrollTo(0,0)}
+addEventListener('hashchange',route);
+draw();dash();route();
+}
+</script>
+</body></html>
